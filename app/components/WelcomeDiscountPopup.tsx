@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useState, type FormEvent } from "react";
 import { createPortal } from "react-dom";
@@ -10,7 +10,7 @@ import { buildThankYouUrl } from "../../lib/thankYouConfig";
 
 const STORAGE_KEY = "fluentauf_special_offer_popup_seen";
 const HEADING_CACHE_KEY = "fluentauf_cached_popup_heading";
-const SHOW_POPUP = true;
+const SHOW_POPUP = false;
 
 export default function WelcomeDiscountPopup() {
   const pathname = usePathname();

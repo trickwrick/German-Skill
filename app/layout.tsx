@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import "../styles/globals.css";
 import GoogleAnalytics from "./components/GoogleAnalytics";
@@ -10,6 +10,14 @@ const WelcomeDiscountPopup = dynamic(
   () => {
     // @ts-expect-error Next.js resolves the TSX module without a .js extension.
     return import("./components/WelcomeDiscountPopup");
+  },
+  { ssr: false },
+);
+
+const ChristmasDiscountPopup = dynamic(
+  () => {
+    // @ts-expect-error Next.js resolves the TSX module without a .js extension.
+    return import("./components/ChristmasDiscountPopup");
   },
   { ssr: false },
 );
@@ -79,7 +87,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         {/* End Google Tag Manager (noscript) */}
         <GoogleAnalytics />
         {children}
-        <WelcomeDiscountPopup /><WhatsAppWidgets />
+        <WelcomeDiscountPopup /><ChristmasDiscountPopup /><WhatsAppWidgets />
       </body>
     </html>
   );
